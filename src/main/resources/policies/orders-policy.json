@@ -1,0 +1,25 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": ["order:Read", "order:List"],
+      "Resource": ["order:*", "order:*/*"]
+    },
+    {
+      "Effect": "Allow",
+      "Action": ["order:Write"],
+      "Resource": ["order:*"],
+      "Condition": {
+        "StringEquals": {
+          "access:SubjectAttribute/department": "sales"
+        }
+      }
+    },
+    {
+      "Effect": "Deny",
+      "Action": ["order:*"],
+      "Resource": ["order:blocked/*"]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Admin · Roles do realm</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body class="page-panel">
+<div class="app-layout">
+    <aside th:replace="~{fragments :: panelSidebar}"></aside>
+    <div class="app-main">
+        <header class="page-hero">
+            <div>
+                <p class="page-kicker">Administração</p>
+                <h1 class="page-title">Roles do realm</h1>
+                <p class="page-desc">Papéis registados no Keycloak para este realm. Atribua-os aos utilizadores no console.</p>
+            </div>
+            <div class="hero-meta">
+                <span class="meta-pill" th:if="${roleCount > 0}"><span th:text="${roleCount}">0</span> roles</span>
+            </div>
+        </header>
+
+        <section class="panel-card panel-table-wrap" th:if="${!realmRoles.isEmpty()}">
+            <div class="table-toolbar">
+                <h2 class="panel-card-title flat">Lista completa</h2>
+            </div>
+            <div class="table-scroll">
+                <table class="table table-enhanced">
+                    <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>Descrição</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="r : ${realmRoles}">
+                        <td>
+                            <span class="role-name" th:text="${r.name}">ROLE</span>
+                        </td>
+                        <td class="muted" th:text="${r.description} ?: '—'">—</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="panel-card panel-empty" th:if="${realmRoles.isEmpty()}">
+            <div class="empty-state">
+                <p class="empty-title">Não foi possível carregar as roles</p>
+                <p class="empty-text">Verifique se o Keycloak está a correr, se o client <code>access-module-admin</code> tem service account e secret corretos, e permissões <code>realm-management</code>.</p>
+                <a class="btn primary" th:href="@{/admin}">Voltar à visão geral</a>
+            </div>
+        </section>
+    </div>
+</div>
+</body>
+</html>

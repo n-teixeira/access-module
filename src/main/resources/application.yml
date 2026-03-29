@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: access-module
+  thymeleaf:
+    cache: false
+
+server:
+  port: 8080
+  servlet:
+    session:
+      cookie:
+        name: ACCESS_SESSION
+
+# Keycloak / OIDC (ajuste após subir o docker-compose)
+access:
+  keycloak:
+    server-url: ${KEYCLOAK_SERVER_URL:http://localhost:8180}
+    realm: access-module
+    client-id: access-module-app
+    client-secret: ${KEYCLOAK_CLIENT_SECRET:change-me-in-production}
+    admin-client-id: access-module-admin
+    admin-client-secret: ${KEYCLOAK_ADMIN_CLIENT_SECRET:change-me-admin-secret}
+
+spring.security.oauth2:
+  client:
+    registration:
+      keycloak:
+        client-id: ${access.keycloak.client-id}
+        client-secret: ${access.keycloak.client-secret}
+        scope: openid,profile,email
+        authorization-grant-type: authorization_code
+        redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+    provider:
+      keycloak:
+        issuer-uri: ${access.keycloak.server-url}/realms/${access.keycloak.realm}
+  resourceserver:
+    jwt:
+      issuer-uri: ${access.keycloak.server-url}/realms/${access.keycloak.realm}
+
+logging:
+  level:
+    org.springframework.security: INFO

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>access-module</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<div th:replace="~{fragments :: header}"></div>
+<main class="main">
+    <section class="card">
+        <h1>Módulo de acesso</h1>
+        <p class="lead">
+            Autenticação OIDC com <strong>Keycloak</strong>, <strong>RBAC</strong> por papéis de realm,
+            <strong>ABAC</strong> via atributos nos tokens e políticas <strong>IAM</strong> (Allow/Deny, Resource, Condition).
+        </p>
+        <ul class="checks">
+            <li>API REST com Bearer JWT em <code>/api/**</code></li>
+            <li>Painel web com login OAuth2 e área admin (<code>ROLE_ADMIN</code>)</li>
+            <li>Exemplos: <code>GET /api/orders</code>, políticas em <code>classpath:policies/</code></li>
+        </ul>
+        <p sec:authorize="!isAuthenticated()">
+            <a class="btn primary" th:href="@{/oauth2/authorization/keycloak}">Entrar com Keycloak</a>
+        </p>
+        <p class="cta-row" sec:authorize="isAuthenticated()">
+            <a class="btn primary" th:href="@{/dashboard}">Abrir painel</a>
+            <a class="btn" sec:authorize="hasRole('ADMIN')" th:href="@{/admin}">Área admin</a>
+        </p>
+    </section>
+</main>
+<div th:replace="~{fragments :: footer}"></div>
+</body>
+</html>

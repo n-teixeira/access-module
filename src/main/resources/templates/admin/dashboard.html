@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Admin · Visão geral</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body class="page-panel">
+<div class="app-layout">
+    <aside th:replace="~{fragments :: panelSidebar}"></aside>
+    <div class="app-main">
+        <header class="page-hero">
+            <div>
+                <p class="page-kicker">Administração</p>
+                <h1 class="page-title">Visão geral</h1>
+                <p class="page-desc">Keycloak, realm roles e integração com o módulo de acesso.</p>
+            </div>
+        </header>
+
+        <section class="stat-grid">
+            <article class="stat-card">
+                <p class="stat-label">Roles no realm</p>
+                <p class="stat-value" th:text="${roleCount}">0</p>
+                <p class="stat-hint">Listadas via Admin API</p>
+            </article>
+            <article class="stat-card">
+                <p class="stat-label">Integração Admin API</p>
+                <p class="stat-value">OAuth2 client</p>
+                <p class="stat-hint">Client <code>access-module-admin</code>. Se a lista de roles estiver vazia e não devia, confira rede e secret.</p>
+            </article>
+            <article class="stat-card">
+                <p class="stat-label">Utilizadores</p>
+                <p class="stat-value">Keycloak</p>
+                <p class="stat-hint">Gestão no console do realm</p>
+            </article>
+        </section>
+
+        <div class="panel-grid">
+            <section class="panel-card">
+                <h2 class="panel-card-title">Próximos passos</h2>
+                <ol class="steps-list">
+                    <li>Atribua os papéis <span class="badge badge-role">USER</span> e <span class="badge badge-role">ADMIN</span> aos utilizadores no Keycloak.</li>
+                    <li>Confirme os mappers de token para atributos ABAC (<code>department</code>, etc.).</li>
+                    <li>Revise as políticas em <code>classpath:policies/</code> conforme o seu domínio.</li>
+                </ol>
+            </section>
+            <section class="panel-card">
+                <h2 class="panel-card-title">Ações</h2>
+                <div class="link-stack">
+                    <a class="link-tile primary" th:href="@{/admin/roles}">
+                        <span>Gerir roles do realm</span>
+                        <span class="link-tile-arrow">→</span>
+                    </a>
+                    <a class="link-tile" th:href="@{/dashboard}">
+                        <span>Voltar ao painel do utilizador</span>
+                        <span class="link-tile-arrow">→</span>
+                    </a>
+                </div>
+            </section>
+        </div>
+
+        <section class="panel-card" th:if="${roleCount > 0}">
+            <h2 class="panel-card-title">Roles detetadas</h2>
+            <div class="chip-row">
+                <span class="chip" th:each="r : ${realmRoles}" th:text="${r.name}">ROLE</span>
+            </div>
+        </section>
+    </div>
+</div>
+</body>
+</html>

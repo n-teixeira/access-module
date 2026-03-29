@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Painel · access-module</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body class="page-panel">
+<div class="app-layout">
+    <aside th:replace="~{fragments :: panelSidebar}"></aside>
+    <div class="app-main">
+        <header class="page-hero">
+            <div>
+                <p class="page-kicker">Painel do utilizador</p>
+                <h1 class="page-title">Olá, <span sec:authentication="name">utilizador</span></h1>
+                <p class="page-desc">Resumo da sua sessão, papéis e atalhos para API e administração.</p>
+            </div>
+            <div class="hero-badge" sec:authorize="hasRole('ADMIN')">
+                <span class="badge badge-admin">Administrador</span>
+            </div>
+        </header>
+
+        <section class="stat-grid">
+            <article class="stat-card">
+                <p class="stat-label">Estado da sessão</p>
+                <p class="stat-value stat-ok">Ativa</p>
+                <p class="stat-hint">OAuth2 / OIDC via Keycloak</p>
+            </article>
+            <article class="stat-card">
+                <p class="stat-label">Papéis (RBAC)</p>
+                <p class="stat-value" sec:authorize="hasRole('ADMIN')">USER + ADMIN</p>
+                <p class="stat-value" sec:authorize="hasRole('USER') and !hasRole('ADMIN')">USER</p>
+                <p class="stat-value" sec:authorize="!hasRole('USER') and !hasRole('ADMIN')">—</p>
+                <p class="stat-hint">Mapeados para ROLE_* no Spring</p>
+            </article>
+            <article class="stat-card">
+                <p class="stat-label">API REST</p>
+                <p class="stat-value">JWT</p>
+                <p class="stat-hint">Bearer em <code>/api/**</code></p>
+            </article>
+        </section>
+
+        <div class="panel-grid">
+            <section class="panel-card">
+                <h2 class="panel-card-title">O que este módulo faz por si</h2>
+                <ul class="feature-list">
+                    <li><strong>Autenticação</strong> — login OIDC e tokens emitidos pelo Keycloak.</li>
+                    <li><strong>RBAC</strong> — papéis de realm (ex.: USER, ADMIN) para rotas e UI.</li>
+                    <li><strong>ABAC / IAM</strong> — políticas JSON (recurso, ação, condições) nas APIs de exemplo.</li>
+                </ul>
+            </section>
+            <section class="panel-card">
+                <h2 class="panel-card-title">Atalhos</h2>
+                <div class="link-stack">
+                    <a class="link-tile" th:href="@{/oauth2/authorization/keycloak}">
+                        <span>Renovar sessão</span>
+                        <span class="link-tile-arrow">→</span>
+                    </a>
+                    <a class="link-tile" sec:authorize="hasRole('ADMIN')" th:href="@{/admin}">
+                        <span>Área admin</span>
+                        <span class="link-tile-arrow">→</span>
+                    </a>
+                </div>
+            </section>
+        </div>
+
+        <section class="panel-card panel-api">
+            <h2 class="panel-card-title">Testar a API</h2>
+            <p class="panel-card-text">Obtenha um <em>access token</em> no Keycloak (client <code>access-module-app</code>) e chame:</p>
+            <div class="code-block">
+                <code>GET /api/me</code>
+                <code>GET /api/orders</code>
+                <code>GET /api/reports/summary</code>
+            </div>
+            <p class="panel-card-text muted small">Cabeçalho: <code>Authorization: Bearer &lt;token&gt;</code></p>
+        </section>
+    </div>
+</div>
+</body>
+</html>
